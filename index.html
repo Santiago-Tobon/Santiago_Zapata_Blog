@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Santiago Zapata — Notes from a Notebook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1f2a24;
+    --paper:#f7f3ea;
+    --paper-deep:#efe8d8;
+    --moss:#3c5a48;
+    --moss-deep:#27392e;
+    --clay:#c1633c;
+    --clay-soft:#e2a07c;
+    --gold:#b8923f;
+    --line:#d8cfb8;
+    --white:#fffdf8;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Space Grotesk', sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  ::selection{background:var(--clay-soft);color:var(--moss-deep);}
+
+  a{color:inherit;text-decoration:none;}
+
+  .texture{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    opacity:0.035;
+    background-image:
+      repeating-linear-gradient(0deg, #000 0, #000 1px, transparent 1px, transparent 3px);
+    z-index:0;
+  }
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(247,243,234,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+
+  .nav-wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:18px 28px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:24px;
+  }
+
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+
+  .brand-mark{
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    background:var(--moss);
+    color:var(--paper);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.05rem;
+    flex-shrink:0;
+  }
+
+  .brand-text{
+    display:flex;
+    flex-direction:column;
+    line-height:1.15;
+  }
+
+  .brand-text strong{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.05rem;
+    letter-spacing:0.01em;
+  }
+
+  .brand-text span{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.68rem;
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+    color:var(--moss);
+  }
+
+  nav ul{
+    list-style:none;
+    display:flex;
+    gap:6px;
+  }
+
+  nav a{
+    font-size:0.85rem;
+    font-weight:500;
+    padding:8px 14px;
+    border-radius:100px;
+    transition:background 0.25s ease, color 0.25s ease;
+    white-space:nowrap;
+  }
+
+  nav a:hover, nav a:focus-visible{
+    background:var(--moss);
+    color:var(--paper);
+    outline:none;
+  }
+
+  .nav-toggle{
+    display:none;
+    background:none;
+    border:1px solid var(--line);
+    border-radius:8px;
+    width:40px;
+    height:40px;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    flex-shrink:0;
+  }
+
+  .nav-toggle span, .nav-toggle span::before, .nav-toggle span::after{
+    display:block;
+    width:18px;
+    height:2px;
+    background:var(--ink);
+    position:relative;
+    transition:transform 0.2s ease, opacity 0.2s ease;
+  }
+  .nav-toggle span::before, .nav-toggle span::after{
+    content:'';
+    position:absolute;
+  }
+  .nav-toggle span::before{ top:-6px; }
+  .nav-toggle span::after{ top:6px; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    max-width:1080px;
+    margin:0 auto;
+    padding:88px 28px 70px;
+    display:grid;
+    grid-template-columns:1.3fr 0.9fr;
+    gap:48px;
+    align-items:center;
+  }
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.74rem;
+    text-transform:uppercase;
+    letter-spacing:0.16em;
+    color:var(--clay);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:22px;
+  }
+
+  .eyebrow::before{
+    content:'';
+    width:26px;
+    height:1px;
+    background:var(--clay);
+  }
+
+  .hero h1{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(2.4rem, 5vw, 3.6rem);
+    line-height:1.05;
+    letter-spacing:-0.01em;
+    color:var(--moss-deep);
+  }
+
+  .hero h1 em{
+    font-style:italic;
+    color:var(--clay);
+    font-weight:500;
+  }
+
+  .hero p{
+    margin-top:22px;
+    max-width:46ch;
+    font-size:1.05rem;
+    color:#3f473e;
+  }
+
+  .hero-actions{
+    margin-top:34px;
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:13px 24px;
+    border-radius:100px;
+    font-size:0.88rem;
+    font-weight:500;
+    transition:transform 0.2s ease, box-shadow 0.2s ease;
+    cursor:pointer;
+    border:1px solid transparent;
+  }
+
+  .btn-primary{
+    background:var(--moss-deep);
+    color:var(--paper);
+  }
+  .btn-primary:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 24px -8px rgba(39,57,46,0.5);
+  }
+
+  .btn-ghost{
+    border-color:var(--ink);
+  }
+  .btn-ghost:hover{
+    background:var(--ink);
+    color:var(--paper);
+    transform:translateY(-2px);
+  }
+
+  /* Hero postcard / signature element */
+  .postcard{
+    position:relative;
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:26px 24px;
+    box-shadow:0 24px 50px -22px rgba(31,42,36,0.35);
+    transform:rotate(2.5deg);
+    font-family:'JetBrains Mono', monospace;
+  }
+
+  .postcard::after{
+    content:'';
+    position:absolute;
+    top:18px;
+    right:18px;
+    width:56px;
+    height:56px;
+    border:2px dashed var(--clay-soft);
+    border-radius:50%;
+    display:flex;
+  }
+
+  .postcard-stamp{
+    position:absolute;
+    top:30px;
+    right:30px;
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    background:var(--clay);
+    color:var(--white);
+    font-family:'Fraunces', serif;
+    font-size:0.7rem;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    line-height:1;
+  }
+
+  .postcard-line{
+    font-size:0.72rem;
+    color:var(--moss);
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    margin-bottom:6px;
+  }
+
+  .postcard-to{
+    font-size:0.92rem;
+    color:var(--ink);
+    margin-bottom:22px;
+  }
+
+  .postcard-body{
+    font-size:0.78rem;
+    color:#4a5048;
+    line-height:1.7;
+    padding-top:16px;
+    border-top:1px dashed var(--line);
+  }
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section{
+    max-width:1080px;
+    margin:0 auto;
+    padding:64px 28px;
+    position:relative;
+  }
+
+  .section-head{
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:24px;
+    margin-bottom:40px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:22px;
+    flex-wrap:wrap;
+  }
+
+  .section-head h2{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(1.7rem, 3vw, 2.3rem);
+    color:var(--moss-deep);
+  }
+
+  .section-head p{
+    font-size:0.9rem;
+    color:#5d6358;
+    max-width:38ch;
+  }
+
+  /* ---------- POSTS GRID ---------- */
+  .posts-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:22px;
+  }
+
+  .post-card{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:28px 26px;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+    transition:transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    position:relative;
+    overflow:hidden;
+  }
+
+  .post-card::before{
+    content:'';
+    position:absolute;
+    top:0; left:0;
+    width:4px;
+    height:100%;
+    background:var(--card-accent, var(--clay));
+    transform:scaleY(0);
+    transform-origin:top;
+    transition:transform 0.35s ease;
+  }
+
+  .post-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 20px 40px -24px rgba(31,42,36,0.4);
+    border-color:transparent;
+  }
+
+  .post-card:hover::before{
+    transform:scaleY(1);
+  }
+
+  .post-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+
+  .post-index{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.1em;
+    color:var(--card-accent, var(--clay));
+    font-weight:500;
+  }
+
+  .post-tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.66rem;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    background:var(--paper-deep);
+    color:var(--moss-deep);
+    padding:4px 10px;
+    border-radius:100px;
+  }
+
+  .post-card h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.32rem;
+    color:var(--ink);
+    line-height:1.2;
+  }
+
+  .post-card p{
+    font-size:0.92rem;
+    color:#52584d;
+    flex-grow:1;
+  }
+
+  .post-foot{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding-top:14px;
+    border-top:1px solid var(--line);
+    font-size:0.78rem;
+  }
+
+  .post-read{
+    color:var(--moss);
+    font-weight:500;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    cursor:pointer;
+    background:none;
+    border:none;
+    font-family:inherit;
+    padding:0;
+  }
+
+  .post-read svg{
+    transition:transform 0.25s ease;
+  }
+  .post-card:hover .post-read svg{
+    transform:translateX(4px);
+  }
+
+  .post-meta{
+    color:#8b8c80;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.7rem;
+  }
+
+  /* expanding detail panel */
+  .post-detail{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height 0.45s ease;
+  }
+  .post-detail-inner{
+    padding-top:16px;
+    font-size:0.9rem;
+    color:#42473d;
+    border-top:1px dashed var(--line);
+    margin-top:4px;
+  }
+  .post-detail-inner ul{
+    margin:12px 0 0 18px;
+  }
+  .post-card.open .post-detail{
+    max-height:600px;
+  }
+  .post-card.open .post-read svg{
+    transform:rotate(90deg);
+  }
+
+  /* ---------- ABOUT STRIP ---------- */
+  .about{
+    background:var(--moss-deep);
+    color:var(--paper);
+  }
+  .about .section-head{
+    border-color:rgba(247,243,234,0.18);
+  }
+  .about .section-head h2{ color:var(--paper); }
+  .about .section-head p{ color:rgba(247,243,234,0.65); }
+
+  .about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    align-items:start;
+  }
+
+  .about-grid p{
+    font-size:1rem;
+    color:rgba(247,243,234,0.82);
+    margin-bottom:16px;
+  }
+
+  .facts{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+  }
+
+  .fact{
+    background:rgba(247,243,234,0.06);
+    border:1px solid rgba(247,243,234,0.14);
+    border-radius:8px;
+    padding:16px 18px;
+  }
+
+  .fact span{
+    display:block;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.66rem;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    color:var(--clay-soft);
+    margin-bottom:6px;
+  }
+
+  .fact strong{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:1.02rem;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    border-top:1px solid var(--line);
+    padding:36px 28px;
+  }
+  .footer-wrap{
+    max-width:1080px;
+    margin:0 auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:14px;
+  }
+  .footer-wrap p{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.74rem;
+    color:#6b6f62;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:880px){
+    .hero{
+      grid-template-columns:1fr;
+      padding-top:48px;
+    }
+    .postcard{
+      transform:rotate(0deg);
+      max-width:340px;
+    }
+    .posts-grid{
+      grid-template-columns:1fr;
+    }
+    .about-grid{
+      grid-template-columns:1fr;
+    }
+  }
+
+  @media (max-width:680px){
+    nav{
+      position:fixed;
+      top:73px;
+      left:0;
+      right:0;
+      background:var(--paper);
+      border-bottom:1px solid var(--line);
+      max-height:0;
+      overflow:hidden;
+      transition:max-height 0.3s ease;
+    }
+    nav.open{ max-height:320px; }
+    nav ul{
+      flex-direction:column;
+      padding:14px 28px 22px;
+      gap:4px;
+    }
+    nav a{ display:block; padding:12px 14px; }
+    .nav-toggle{ display:flex; }
+    .facts{ grid-template-columns:1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition:none !important; scroll-behavior:auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="texture"></div>
+
+<header>
+  <div class="nav-wrap">
+    <div class="brand">
+      <div class="brand-mark">SZ</div>
+      <div class="brand-text">
+        <strong>Santiago Zapata</strong>
+        <span>Field notes &amp; small essays</span>
+      </div>
+    </div>
+    <nav id="siteNav">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#posts">Posts</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div>
+    <div class="eyebrow">Notebook No. 4 — Bogotá, Colombia</div>
+    <h1>Five entries from <em>an ordinary, interesting</em> life.</h1>
+    <p>I'm Santiago Zapata. This is where I keep the stories worth re-reading — family dinners, slow afternoons, one unforgettable trip, and a couple of things I'm still trying to think through clearly.</p>
+    <div class="hero-actions">
+      <a href="#posts" class="btn btn-primary">Read the posts</a>
+      <a href="#about" class="btn btn-ghost">About Santiago</a>
+    </div>
+  </div>
+
+  <div class="postcard">
+    <div class="postcard-stamp">SZ<br>'26</div>
+    <div class="postcard-line">Postmarked</div>
+    <div class="postcard-to">To whoever is reading this —</div>
+    <div class="postcard-body">
+      I started writing these so I wouldn't forget the small things. Turns out the small things are the ones worth keeping.
+      <br><br>— S.Z.
+    </div>
+  </div>
+</section>
+
+<section class="section" id="posts">
+  <div class="section-head">
+    <h2>The Entries</h2>
+    <p>Five posts, five corners of an everyday life. Click any card to read it in full.</p>
+  </div>
+
+  <div class="posts-grid">
+
+    <!-- POST 1 -->
+    <article class="post-card" style="--card-accent:#c1633c" tabindex="0">
+      <div class="post-top">
+        <span class="post-index">01 / FAMILY</span>
+        <span class="post-tag">Personal</span>
+      </div>
+      <h3>My Family</h3>
+      <p>The people who made me who I am — a houseful of noise, food, and old habits I didn't choose but kept anyway.</p>
+      <div class="post-detail">
+        <div class="post-detail-inner">
+          <p>I grew up in a house that was never quiet. My parents, Carlos and Marcela, raised three of us — my older sister Valentina, my younger brother Mateo, and me, somewhere stuck in the middle, the one who was supposed to keep the peace and usually failed.</p>
+          <p>My dad is an engineer who fixes things he doesn't need to fix, just because he likes understanding how they work. My mom teaches high school biology and somehow remembers the names of every plant we've ever owned. Sunday lunch is the one rule nobody breaks: by one o'clock, everyone is at the table, phones away, my grandmother telling a story we've all heard before but still laugh at.</p>
+          <p>What I value most:</p>
+          <ul>
+            <li>My grandmother's stubborn optimism, even on bad days</li>
+            <li>The way my dad explains things slowly, like he has all the time in the world</li>
+            <li>My sister's honesty — she'll tell you the truth before she tells you what you want to hear</li>
+          </ul>
+        </div>
+      </div>
+      <div class="post-foot">
+        <span class="post-meta">4 min read</span>
+        <button class="post-read">Read entry <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18l6-6-6-6"/></svg></button>
+      </div>
+    </article>
+
+    <!-- POST 2 -->
+    <article class="post-card" style="--card-accent:#3c5a48" tabindex="0">
+      <div class="post-top">
+        <span class="post-index">02 / LEISURE</span>
+        <span class="post-tag">Personal</span>
+      </div>
+      <h3>My Hobbies and Free Time</h3>
+      <p>What I do when nobody's asking anything of me: guitar strings, slow runs, and a chessboard I rarely win at.</p>
+      <div class="post-detail">
+        <div class="post-detail-inner">
+          <p>Free time, for me, is mostly about doing things badly on purpose. I've played guitar for six years and I'm still not great, but I don't mind — there's something calming about practicing a song just for myself, with no audience and no pressure.</p>
+          <p>Three afternoons a week I go running along the bike path near my house, usually with no music, just to think. On weekends I play chess with my uncle, who has beaten me more times than I can count and still pretends to be surprised every time. I also read more than people expect — mostly short story collections, the kind you can finish in one sitting.</p>
+          <p>A typical free Saturday:</p>
+          <ul>
+            <li>Morning run, then coffee on the balcony</li>
+            <li>An hour of guitar, badly, but happily</li>
+            <li>Chess with my uncle, lunch with the loser buying dessert</li>
+          </ul>
+        </div>
+      </div>
+      <div class="post-foot">
+        <span class="post-meta">3 min read</span>
+        <button class="post-read">Read entry <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18l6-6-6-6"/></svg></button>
+      </div>
+    </article>
+
+    <!-- POST 3 -->
+    <article class="post-card" style="--card-accent:#b8923f" tabindex="0">
+      <div class="post-top">
+        <span class="post-index">03 / TRAVEL</span>
+        <span class="post-tag">Story</span>
+      </div>
+      <h3>My Favorite Trip</h3>
+      <p>Three days in the Sierra Nevada de Santa Marta, where the wifi disappeared and everything else got louder.</p>
+      <div class="post-detail">
+        <div class="post-detail-inner">
+          <p>Two years ago, four friends and I hiked into the Sierra Nevada de Santa Marta, near the Lost City trail, with no real plan beyond "let's see how far we get." It was the first trip where I didn't have signal for three straight days, and I remember being uneasy about that for about an hour before I stopped checking my pocket altogether.</p>
+          <p>We slept in hammocks strung between trees, ate whatever the guide's family cooked over a wood fire, and swam in a river so cold it knocked the breath out of you. On the second night, a storm rolled in while we were still on the trail, and we ended up laughing more than we were scared — soaked, lost for twenty minutes, and somehow it became the best part of the story.</p>
+          <p>Why it stuck with me:</p>
+          <ul>
+            <li>It was the first time I felt genuinely far from my routine</li>
+            <li>I learned I can handle discomfort better than I assumed</li>
+            <li>The friendships from that trip got noticeably closer afterward</li>
+          </ul>
+        </div>
+      </div>
+      <div class="post-foot">
+        <span class="post-meta">5 min read</span>
+        <button class="post-read">Read entry <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18l6-6-6-6"/></svg></button>
+      </div>
+    </article>
+
+    <!-- POST 4 -->
+    <article class="post-card" style="--card-accent:#27392e" tabindex="0">
+      <div class="post-top">
+        <span class="post-index">04 / IDEAS</span>
+        <span class="post-tag">Essay</span>
+      </div>
+      <h3>Critical Thinking and Media Literacy</h3>
+      <p>Why I stopped trusting the first headline I read, and started asking who benefits from me believing it.</p>
+      <div class="post-detail">
+        <div class="post-detail-inner">
+          <p>A while back, I shared a news story without reading past the headline. A friend pointed out it was misleading — not false exactly, just framed to provoke a reaction. That small embarrassment changed how I read everything online.</p>
+          <p>Now I try to slow down before I share or believe something. Who wrote this, and what do they gain if I react strongly? Is this the whole story, or one angle of it? Does the headline match what the article actually says? These questions sound simple, but most people, myself included, skip them when something confirms what we already believe.</p>
+          <p>Habits I'm trying to build:</p>
+          <ul>
+            <li>Checking the source before checking the claim</li>
+            <li>Reading at least one article that disagrees with my first instinct</li>
+            <li>Treating strong emotional reactions as a reason to slow down, not speed up</li>
+          </ul>
+        </div>
+      </div>
+      <div class="post-foot">
+        <span class="post-meta">4 min read</span>
+        <button class="post-read">Read entry <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18l6-6-6-6"/></svg></button>
+      </div>
+    </article>
+
+    <!-- POST 5 -->
+    <article class="post-card" style="--card-accent:#7a2e2e" tabindex="0">
+      <div class="post-top">
+        <span class="post-index">05 / SOCIETY</span>
+        <span class="post-tag">Essay</span>
+      </div>
+      <h3>Crime and Punishment</h3>
+      <p>Not the novel — the real question underneath it: what is punishment actually supposed to fix?</p>
+      <div class="post-detail">
+        <div class="post-detail-inner">
+          <p>I used to think about punishment in simple terms: break a rule, pay a price. The more I've read and talked about it, the less simple it looks. Different systems punish for different reasons — to stop someone from reoffending, to discourage others, to make victims feel justice was done, or to actually change the person who did wrong.</p>
+          <p>Those goals don't always point in the same direction. A long prison sentence might satisfy the desire for justice without making anyone safer afterward. A system focused only on rehabilitation might feel, to some, like it ignores the harm that was done. I don't think there's one clean answer, but I've become convinced that punishment without any path back to society rarely fixes the thing it claims to fix.</p>
+          <p>Questions I keep coming back to:</p>
+          <ul>
+            <li>Is the goal justice, safety, or change — and can one system deliver all three?</li>
+            <li>How much should circumstances (poverty, desperation, age) shape the response?</li>
+            <li>What does "paying your debt" actually mean once the sentence ends?</li>
+          </ul>
+        </div>
+      </div>
+      <div class="post-foot">
+        <span class="post-meta">5 min read</span>
+        <button class="post-read">Read entry <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18l6-6-6-6"/></svg></button>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="section">
+    <div class="section-head">
+      <h2>About Santiago</h2>
+      <p>A short introduction, for anyone arriving here for the first time.</p>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p>Santiago Zapata is twenty-two, currently finishing a degree in communications, and trying to get into the habit of writing things down before they fade. This blog started as a class assignment and quietly turned into something he actually looks forward to updating.</p>
+        <p>He's based in Bogotá, drinks too much coffee, and is convinced that the best stories are usually the small, unfinished ones — not the ones with a tidy lesson at the end.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><span>Lives in</span><strong>Bogotá, Colombia</strong></div>
+        <div class="fact"><span>Studying</span><strong>Communications</strong></div>
+        <div class="fact"><span>Writes about</span><strong>Family &amp; ideas</strong></div>
+        <div class="fact"><span>Always carrying</span><strong>A small notebook</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-wrap">
+    <p>© 2026 Santiago Zapata — written, not generated.</p>
+    <p>Bogotá, Colombia</p>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const siteNav = document.getElementById('siteNav');
+  navToggle.addEventListener('click', () => {
+    const isOpen = siteNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen);
+  });
+  siteNav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      siteNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Expand/collapse post cards
+  document.querySelectorAll('.post-card').forEach(card => {
+    const btn = card.querySelector('.post-read');
+    const label = btn.firstChild;
+    const toggle = () => {
+      const opening = !card.classList.contains('open');
+      card.classList.toggle('open');
+      label.textContent = opening ? 'Close entry ' : 'Read entry ';
+    };
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggle();
+    });
+    card.addEventListener('click', (e) => {
+      if (e.target === btn || btn.contains(e.target)) return;
+      toggle();
+    });
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggle();
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
